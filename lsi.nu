@@ -1,6 +1,6 @@
 let __lsi_theme = (open $env.LSI_THEME_PATH)
 
-let __lsi_icons = {
+$env.__lsi_icons = {
     dirs: (
         $__lsi_theme.icon.dirs
         | reduce -f {} {|it, acc| $acc | upsert $it.name $it }
@@ -29,7 +29,7 @@ def decorate-file [input] {
     }
 
     if $is_dir {
-        let match = ($__lsi_icons.dirs | get -o $name)
+        let match = ($env.__lsi_icons.dirs | get -o $name)
         if $match != null {
             let hex = ($match.fg? | default "#50fa7b")
             return $"(ansi $hex)($match.text)(ansi reset) ($path)"
@@ -38,7 +38,7 @@ def decorate-file [input] {
     }
 
     let lname = ($name | str lowercase)
-    let file_match = ($__lsi_icons.files | get -o $lname)
+    let file_match = ($env.__lsi_icons.files | get -o $lname)
 
     if $file_match != null {
         let hex = ($file_match.fg? | default "#f8f8f2")
@@ -53,7 +53,7 @@ def decorate-file [input] {
         | str lowercase
     )
 
-    let ext_match = ($__lsi_icons.exts | get -o $ext)
+    let ext_match = ($env.__lsi_icons.exts | get -o $ext)
     if $ext_match != null {
         let hex = ($ext_match.fg? | default "#f8f8f2")
         return $"(ansi $hex)($ext_match.text)(ansi reset) ($path)"
